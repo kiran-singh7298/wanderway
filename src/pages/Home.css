@@ -1,0 +1,149 @@
+
+.hero {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 60px 8%;
+  background:
+    linear-gradient(90deg, rgba(0,0,0,0.75), rgba(0,0,0,0.15)),
+    url("https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1600")
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-tag {
+  color: #ffc078;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1.12;
+  margin: 20px 0;
+}
+
+.hero h1 span {
+  color: #ff9a62;
+}
+
+.hero-content > p:not(.hero-tag) {
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 15px 25px;
+  border-radius: 30px;
+  background: #ef6b35;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.popular-section {
+  padding: 65px 8%;
+  background: #fffaf5;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.section-heading p {
+  color: #ef6b35;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 36px;
+  margin: 10px 0;
+}
+
+.section-heading span {
+  color: #777;
+}
+
+.destination-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.destination-card {
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  transition: transform 0.3s;
+}
+
+.destination-card:hover {
+  transform: translateY(-7px);
+}
+
+.destination-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.destination-info {
+  padding: 18px;
+}
+
+.destination-info p,
+.card-bottom span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #777;
+}
+
+.destination-info h3 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-bottom strong {
+  color: #ef6b35;
+}
+
+.view-all {
+  text-align: center;
+  margin-top: 35px;
+}
+
+.view-all a {
+  color: #ef6b35;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (max-width: 800px) {
+  .destination-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .destination-grid {
+    grid-template-columns: 1fr;
+  }
+}
