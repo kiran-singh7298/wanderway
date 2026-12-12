@@ -1,4 +1,3 @@
-
 const mysql = require("mysql2");
 require("dotenv").config();
 
@@ -7,7 +6,10 @@ const db = mysql.createConnection({
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME,
-    port: process.env.DB_PORT
+    port: process.env.DB_PORT,
+
+    // Allow MySQL public key retrieval for local development
+    allowPublicKeyRetrieval: true
 });
 
 db.connect((err) => {
