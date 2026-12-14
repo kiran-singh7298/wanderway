@@ -1,232 +1,339 @@
-/* NAVBAR */
-.navbar {
-  width: 100%;
-  min-height: 76px;
-  padding: 0 6%;
+
+/* WANDERWAY NAVIGATION */
+
+.wander-navbar {
+  width: calc(100% - 48px);
+  min-height: 82px;
+  margin: 12px 24px;
+  padding: 0 3%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: linear-gradient(110deg, #ffffff 0%, #f0f8fa 100%);
-  box-shadow: 0 4px 18px rgba(24, 59, 86, 0.09);
+  gap: 25px;
+  background: rgba(250, 247, 240, 0.97);
+  border: 1px solid #eee4d5;
+  border-radius: 50px;
+  box-shadow: 0 5px 25px rgba(38, 60, 50, 0.08);
   position: sticky;
-  top: 0;
+  top: 10px;
   z-index: 1000;
   box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-/* LOGO */
-.logo {
+/* BRAND */
+
+.wander-brand {
   display: flex;
   align-items: center;
-  gap: 9px;
-  color: #123b50;
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: -0.7px;
+  gap: 10px;
   text-decoration: none;
-  white-space: nowrap;
+  flex-shrink: 0;
 }
 
-.logo-icon {
-  width: 37px;
-  height: 37px;
+.brand-symbol {
+  position: relative;
+  width: 49px;
+  height: 49px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #168ba1, #176b87);
-  color: white;
-  border-radius: 11px;
-  font-size: 23px;
-  box-shadow: 0 4px 10px rgba(23, 107, 135, 0.22);
+  color: #244a3a;
 }
 
-/* NAVIGATION LINKS */
-.nav-links {
+.brand-plane {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: #c66b36;
+  transform: rotate(-20deg);
+}
+
+.brand-name {
+  color: #244a3a;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.brand-name > span {
+  color: #c66b36;
+}
+
+.brand-name small {
+  display: block;
+  margin-top: 3px;
+  color: #68756a;
+  font-family: Arial, sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+/* NAVIGATION CONTAINER */
+
+.wander-nav-content {
   display: flex;
   align-items: center;
-  gap: 25px;
+  justify-content: space-between;
+  flex: 1;
+  gap: 22px;
 }
 
-.nav-links a {
-  color: #405967;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
+.wander-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.7vw, 27px);
+}
+
+.wander-nav-links a,
+.wander-account > a {
   position: relative;
+  color: #34483d;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 
-.nav-links a:not(.mobile-booking-link)::after {
+.wander-nav-links a::after {
   content: "";
   position: absolute;
-  width: 0;
-  height: 2px;
   left: 0;
-  bottom: -7px;
-  background: #168ba1;
+  bottom: -10px;
+  height: 3px;
+  width: 0;
+  background: #c66b36;
+  border-radius: 5px;
   transition: width 0.25s ease;
 }
 
-.nav-links a:hover,
-.nav-links a.active {
-  color: #168ba1;
+.wander-nav-links a:hover,
+.wander-nav-links a.active {
+  color: #bd6333;
 }
 
-.nav-links a:not(.mobile-booking-link):hover::after,
-.nav-links a:not(.mobile-booking-link).active::after {
+.wander-nav-links a:hover::after,
+.wander-nav-links a.active::after {
   width: 100%;
 }
 
-/* WELCOME MESSAGE */
-.welcome-user {
-  color: #176b87;
-  font-size: 14px;
+/* ACCOUNT */
+
+.wander-account {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 17px;
+  flex-shrink: 0;
+}
+
+.wander-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #34483d;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-  background: #e4f3f6;
-  padding: 9px 13px;
-  border-radius: 20px;
 }
 
-/* LOGOUT BUTTON */
-.logout-button {
-  border: 1px solid #176b87;
+.user-icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #b9c4b7;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #355342;
+}
+
+.wander-logout {
   background: transparent;
-  color: #176b87;
-  padding: 9px 17px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 14px;
+  border: 1px solid #355342;
+  color: #355342;
+  padding: 9px 14px;
+  border-radius: 25px;
+  font-size: 12px;
   font-weight: 700;
-  transition: all 0.25s ease;
+  cursor: pointer;
+  transition: 0.25s;
 }
 
-.logout-button:hover {
-  background: #176b87;
+.wander-logout:hover {
+  background: #355342;
   color: white;
-  box-shadow: 0 4px 10px rgba(23, 107, 135, 0.2);
 }
 
 /* BOOKING BUTTON */
-.nav-button {
+
+.wander-book-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 22px;
+  background: #244a3a;
+  color: #fffaf1 !important;
+  border-radius: 35px;
   text-decoration: none;
-  color: white;
-  background: linear-gradient(135deg, #168ba1, #176b87);
-  padding: 12px 21px;
-  border-radius: 8px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
-  box-shadow: 0 4px 12px rgba(23, 107, 135, 0.2);
-  transition: all 0.25s ease;
+  transition: 0.3s ease;
 }
 
-.nav-button:hover {
+.wander-book-button:hover {
+  background: #c66b36;
   transform: translateY(-2px);
-  box-shadow: 0 7px 16px rgba(23, 107, 135, 0.3);
 }
 
-/* MOBILE BOOKING LINK */
-.mobile-booking-link {
-  display: none;
-}
+/* MOBILE MENU BUTTON */
 
-/* HAMBURGER BUTTON */
-.menu-toggle {
+.wander-menu-toggle {
   display: none;
   border: none;
-  background: #e4f3f6;
-  color: #176b87;
-  font-size: 23px;
-  padding: 7px 12px;
-  border-radius: 7px;
+  background: #e9eee5;
+  color: #244a3a;
+  padding: 10px;
+  border-radius: 50%;
   cursor: pointer;
 }
 
-/* TABLET AND MOBILE */
-@media (max-width: 1050px) {
-  .navbar {
-    padding: 0 4%;
-  }
+/* TABLET */
 
-  .nav-links {
+@media (max-width: 1250px) {
+  .wander-navbar {
+    padding: 0 2%;
     gap: 15px;
   }
 
-  .nav-links a {
-    font-size: 13px;
+  .wander-nav-content {
+    gap: 13px;
   }
 
-  .nav-button {
-    padding: 10px 14px;
+  .wander-nav-links {
+    gap: 13px;
+  }
+
+  .wander-nav-links a {
+    font-size: 12px;
+  }
+
+  .wander-account {
+    gap: 10px;
+  }
+
+  .wander-book-button {
+    padding: 12px 15px;
   }
 }
 
-@media (max-width: 850px) {
-  .navbar {
-    min-height: 70px;
-    padding: 0 5%;
+/* MOBILE */
+
+@media (max-width: 950px) {
+  .wander-navbar {
+    width: calc(100% - 24px);
+    margin: 10px 12px;
+    min-height: 72px;
+    padding: 0 20px;
+    border-radius: 35px;
   }
 
-  .menu-toggle {
-    display: block;
+  .brand-name {
+    font-size: 23px;
+  }
+
+  .wander-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
     margin-left: auto;
   }
 
-  .nav-button {
-    display: none;
-  }
-
-  .nav-links {
+  .wander-nav-content {
     display: none;
     position: absolute;
-    top: 70px;
+    top: 82px;
     left: 0;
+    right: 0;
     width: 100%;
-    padding: 22px 5%;
-    background: white;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+    padding: 25px;
+    background: #faf7f0;
+    border: 1px solid #eee4d5;
+    border-radius: 22px;
+    box-shadow: 0 12px 25px rgba(38, 60, 50, 0.12);
+    box-sizing: border-box;
     flex-direction: column;
     align-items: stretch;
-    gap: 19px;
-    box-sizing: border-box;
+    gap: 24px;
   }
 
-  .nav-links.nav-open {
+  .wander-nav-content.wander-nav-open {
     display: flex;
   }
 
-  .nav-links a {
-    font-size: 15px;
+  .wander-nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 19px;
+  }
+
+  .wander-nav-links a {
+    font-size: 14px;
     padding: 5px 0;
   }
 
-  .mobile-booking-link {
-    display: block;
-    background: #176b87;
-    color: white !important;
-    text-align: center;
-    padding: 12px !important;
-    border-radius: 7px;
+  .wander-nav-links a::after {
+    bottom: -4px;
   }
 
-  .welcome-user {
-    text-align: center;
+  .wander-account {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 15px;
   }
 
-  .logout-button {
+  .wander-user {
+    justify-content: center;
+  }
+
+  .wander-logout {
     width: 100%;
-    padding: 11px;
+  }
+
+  .wander-book-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .wander-account > a {
+    text-align: center;
   }
 }
 
+/* SMALL MOBILE */
+
 @media (max-width: 400px) {
-  .logo {
+  .wander-navbar {
+    padding: 0 14px;
+  }
+
+  .brand-symbol {
+    width: 40px;
+  }
+
+  .brand-name {
     font-size: 21px;
   }
 
-  .logo-icon {
-    width: 33px;
-    height: 33px;
+  .brand-name small {
+    font-size: 7px;
+    letter-spacing: 1px;
   }
 }

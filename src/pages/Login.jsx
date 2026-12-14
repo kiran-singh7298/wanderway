@@ -1,7 +1,19 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+
+import {
+  Compass,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  AlertCircle,
+  LoaderCircle,
+  Mountain
+} from "lucide-react";
+
 import "./Login.css";
 
 function Login() {
@@ -14,8 +26,10 @@ function Login() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
-  // Handle input changes
+  // HANDLE INPUT CHANGES
+
   const handleChange = (e) => {
     setForm({
       ...form,
@@ -25,12 +39,20 @@ function Login() {
     setError("");
   };
 
-  // Submit login form
+  // HANDLE LOGIN
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (loading) return;
+
     if (!form.email.trim() || !form.password) {
       setError("Please enter your email and password.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
+      setError("Please enter a valid email address.");
       return;
     }
 
@@ -46,14 +68,15 @@ function Login() {
         }
       );
 
-      // Store JWT token and user information
-      localStorage.setItem("wanderway-token", response.data.token);
+      localStorage.setItem(
+        "wanderway-token",
+        response.data.token
+      );
+
       localStorage.setItem(
         "wanderway-user",
         JSON.stringify(response.data.user)
       );
-
-      alert("Login successful! Welcome to WanderWay.");
 
       navigate("/");
 
@@ -64,66 +87,236 @@ function Login() {
         err.response?.data?.message ||
         "Login failed. Please check your details."
       );
+
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="auth-page">
+    <main className="ww-login">
 
-      <form
-        className="auth-form"
-        onSubmit={handleSubmit}
-        noValidate
-      >
+      <div className="ww-login-layout">
 
-        <h1>Welcome Back!</h1>
+        {/* LEFT IMAGE PANEL */}
 
-        <p>
-          Login to continue exploring with WanderWay.
-        </p>
+        <section className="ww-login-visual">
 
-        <label htmlFor="email">Email Address</label>
+          <div className="ww-login-visual-top">
 
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="Enter your email"
-          value={form.email}
-          onChange={handleChange}
-          required
-        />
+            <Compass size={27} />
 
-        <label htmlFor="password">Password</label>
+            <span>WANDERWAY</span>
 
-        <input
-          type="password"
-          id="password"
-          name="password"
-          placeholder="Enter your password"
-          value={form.password}
-          onChange={handleChange}
-          required
-        />
+          </div>
 
-        {error && (
-          <p className="auth-error" role="alert">
-            {error}
-          </p>
-        )}
+          <div className="ww-login-visual-content">
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Logging in..." : "Login"}
-        </button>
+            <span>THE WORLD IS YOURS TO EXPLORE</span>
 
-        <p className="auth-switch">
-          Don't have an account?{" "}
-          <Link to="/register">Register</Link>
-        </p>
+            <h2>
+              Somewhere,
+              <br />
+              something beautiful
+              <br />
+              <em>is waiting.</em>
+            </h2>
 
-      </form>
+            <p>
+              Discover new places, embrace new experiences
+              and create memories that last a lifetime.
+            </p>
+
+          </div>
+
+          <div className="ww-login-visual-bottom">
+
+            <Mountain size={22} />
+
+            <span>
+              EXPLORE INCREDIBLE INDIA
+            </span>
+
+          </div>
+
+        </section>
+
+        {/* RIGHT LOGIN PANEL */}
+
+        <section className="ww-login-panel">
+
+          <div className="ww-login-form-wrapper">
+
+            <div className="ww-login-brand">
+
+              <Compass size={30} />
+
+            </div>
+
+            <span className="ww-login-eyebrow">
+              YOUR ADVENTURE CONTINUES
+            </span>
+
+            <h1>Welcome back.</h1>
+
+            <p className="ww-login-description">
+              Sign in to your WanderWay account and
+              continue exploring beautiful destinations.
+            </p>
+
+            <form
+              className="ww-login-form"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+
+              {/* EMAIL */}
+
+              <div className="ww-login-field">
+
+                <label htmlFor="login-email">
+                  Email Address
+                </label>
+
+                <div className="ww-login-input">
+
+                  <Mail size={19} />
+
+                  <input
+                    type="email"
+                    id="login-email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    value={form.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                    required
+                  />
+
+                </div>
+
+              </div>
+
+              {/* PASSWORD */}
+
+              <div className="ww-login-field">
+
+                <label htmlFor="login-password">
+                  Password
+                </label>
+
+                <div className="ww-login-input">
+
+                  <LockKeyhole size={19} />
+
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    id="login-password"
+                    name="password"
+                    placeholder="Enter your password"
+                    value={form.password}
+                    onChange={handleChange}
+                    autoComplete="current-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="ww-password-toggle"
+                    onClick={() =>
+                      setShowPassword(!showPassword)
+                    }
+                    aria-label={
+                      showPassword
+                        ? "Hide password"
+                        : "Show password"
+                    }
+                  >
+
+                    {showPassword ? (
+                      <EyeOff size={19} />
+                    ) : (
+                      <Eye size={19} />
+                    )}
+
+                  </button>
+
+                </div>
+
+              </div>
+
+              {/* ERROR MESSAGE */}
+
+              {error && (
+                <div
+                  className="ww-login-error"
+                  role="alert"
+                >
+
+                  <AlertCircle size={20} />
+
+                  <span>{error}</span>
+
+                </div>
+              )}
+
+              {/* LOGIN BUTTON */}
+
+              <button
+                className="ww-login-submit"
+                type="submit"
+                disabled={loading}
+              >
+
+                {loading ? (
+                  <>
+                    <LoaderCircle
+                      size={20}
+                      className="ww-login-spinner"
+                    />
+
+                    Signing In...
+                  </>
+                ) : (
+                  <>
+                    Sign In
+                    <ArrowRight size={20} />
+                  </>
+                )}
+
+              </button>
+
+            </form>
+
+            {/* REGISTER LINK */}
+
+            <div className="ww-login-divider">
+              <span>NEW TO WANDERWAY?</span>
+            </div>
+
+            <p className="ww-login-switch">
+
+              Every great journey starts somewhere.
+
+              <Link to="/register">
+                Create Your Account
+                <ArrowRight size={17} />
+              </Link>
+
+            </p>
+
+            <Link
+              to="/destinations"
+              className="ww-login-explore"
+            >
+              Continue exploring destinations
+            </Link>
+
+          </div>
+
+        </section>
+
+      </div>
 
     </main>
   );

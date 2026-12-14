@@ -1,75 +1,544 @@
+/* ========================================
+   WANDERWAY LOGIN PAGE
+======================================== */
 
-.auth-page {
-  min-height: 75vh;
+.ww-login {
+  --forest: #244a3a;
+  --ivory: #faf7f0;
+  --terracotta: #b87553;
+  --sand: #f0ebdf;
+  --muted: #74796f;
+
+  background: var(--ivory);
+  color: var(--forest);
+  font-family: Arial, sans-serif;
+  padding: 20px 24px 35px;
+  min-height: 80vh;
+}
+
+.ww-login * {
+  box-sizing: border-box;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.ww-login-layout {
+  max-width: 1500px;
+  min-height: 700px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fffdf8;
+  border: 1px solid #e5e1d6;
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+/* ========================================
+   LEFT IMAGE PANEL
+======================================== */
+
+.ww-login-visual {
+  min-width: 0;
+  padding: 40px;
+  position: relative;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 35, 27, 0.35),
+      rgba(15, 35, 27, 0.15),
+      rgba(15, 35, 27, 0.85)
+    ),
+    url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1400&auto=format&fit=crop&q=85")
+    center/cover no-repeat;
+
+  color: var(--ivory);
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* IMAGE PANEL BRAND */
+
+.ww-login-visual-top {
+  display: flex;
   align-items: center;
-  padding: 40px 20px;
-  background: #f5f7fa;
+  gap: 12px;
 }
 
-.auth-form {
-  width: 100%;
-  max-width: 430px;
-  padding: 35px;
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+.ww-login-visual-top svg {
+  color: #efc6a7;
 }
 
-.auth-form h1 {
-  margin-bottom: 10px;
-  color: #183b56;
-}
-
-.auth-form > p {
-  color: #666;
-  margin-bottom: 22px;
-}
-
-.auth-form label {
-  display: block;
-  margin: 15px 0 7px;
+.ww-login-visual-top span {
+  font-size: 13px;
+  letter-spacing: 4px;
   font-weight: 600;
 }
 
-.auth-form input {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+/* IMAGE PANEL CONTENT */
+
+.ww-login-visual-content {
+  margin-top: auto;
+  padding-top: 100px;
+  padding-bottom: 45px;
+}
+
+.ww-login-visual-content > span {
+  color: #efc6a7;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.ww-login-visual-content h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 4vw, 60px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--ivory);
+  margin: 24px 0;
+}
+
+.ww-login-visual-content h2 em {
+  color: #efc6a7;
+  font-weight: 400;
+}
+
+.ww-login-visual-content p {
+  max-width: 420px;
   font-size: 15px;
+  color: #e2e8df;
+  line-height: 1.9;
+  margin: 0;
 }
 
-.auth-form button {
+/* IMAGE PANEL FOOTER */
+
+.ww-login-visual-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 24px;
+}
+
+.ww-login-visual-bottom svg {
+  color: #efc6a7;
+}
+
+.ww-login-visual-bottom span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+/* ========================================
+   RIGHT LOGIN PANEL
+======================================== */
+
+.ww-login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 40px;
+  min-width: 0;
+}
+
+.ww-login-form-wrapper {
   width: 100%;
-  margin-top: 22px;
-  padding: 13px;
+  max-width: 420px;
+}
+
+/* LOGIN HEADING */
+
+.ww-login-brand {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #e6ece1;
+  color: var(--forest);
+  display: grid;
+  place-items: center;
+  margin-bottom: 28px;
+}
+
+.ww-login-eyebrow {
+  display: block;
+  color: var(--terracotta);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 17px;
+}
+
+.ww-login-form-wrapper h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--forest);
+  margin: 0 0 16px;
+}
+
+.ww-login-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  margin: 0 0 32px;
+}
+
+/* ========================================
+   FORM FIELDS
+======================================== */
+
+.ww-login-field {
+  margin-bottom: 24px;
+}
+
+.ww-login-field label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 10px;
+}
+
+.ww-login-input {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid #dcded3;
+  border-radius: 12px;
+  background: var(--ivory);
+  transition: 0.25s;
+}
+
+.ww-login-input > svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.ww-login-input:focus-within {
+  border-color: var(--forest);
+  background: #fffdf8;
+  box-shadow: 0 0 0 3px rgba(36, 74, 58, 0.08);
+}
+
+.ww-login-input input {
+  width: 100%;
+  min-width: 0;
+  padding: 16px 0;
   border: none;
-  border-radius: 6px;
-  background: #176b87;
-  color: white;
-  font-size: 16px;
+  outline: none;
+  background: transparent;
+  color: var(--forest);
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.ww-login-input input::placeholder {
+  color: #92958b;
+}
+
+/* PASSWORD VISIBILITY BUTTON */
+
+.ww-password-toggle {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  padding: 5px;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
-.auth-form button:hover {
-  background: #12546b;
+.ww-password-toggle:hover {
+  color: var(--forest);
 }
 
-.auth-error {
-  color: #d62828 !important;
-  margin-top: 12px;
+/* ========================================
+   LOGIN BUTTON
+======================================== */
+
+.ww-login-submit {
+  width: 100%;
+  min-height: 53px;
+  padding: 16px 20px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 35px;
+  background: var(--forest);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: 0.3s;
 }
 
-.auth-form .auth-switch {
-  margin-top: 20px;
-  margin-bottom: 0;
+.ww-login-submit:hover:not(:disabled) {
+  background: var(--terracotta);
+  transform: translateY(-2px);
+}
+
+.ww-login-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* ========================================
+   ERROR MESSAGE
+======================================== */
+
+.ww-login-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #fcecea;
+  color: #a33b36;
+  border: 1px solid #efceca;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.ww-login-error svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   REGISTER SECTION
+======================================== */
+
+.ww-login-divider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 32px 0 22px;
+}
+
+.ww-login-divider::before,
+.ww-login-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dcded3;
+}
+
+.ww-login-divider span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.ww-login-switch {
   text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 0;
 }
 
-.auth-switch a {
-  color: #176b87;
+.ww-login-switch a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--forest);
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  border: 1px solid var(--forest);
+  border-radius: 35px;
+  padding: 14px 20px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.ww-login-switch a:hover {
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+.ww-login-explore {
+  display: block;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  margin-top: 25px;
+}
+
+.ww-login-explore:hover {
+  color: var(--forest);
+}
+
+/* ========================================
+   LOADING ANIMATION
+======================================== */
+
+.ww-login-spinner {
+  animation: ww-login-spin 1s linear infinite;
+}
+
+@keyframes ww-login-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ACCESSIBILITY */
+
+.ww-login button:focus-visible,
+.ww-login a:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1050px) {
+  .ww-login-visual {
+    padding: 30px;
+  }
+
+  .ww-login-panel {
+    padding: 45px 30px;
+  }
+
+  .ww-login-visual-content h2 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 800px) {
+  .ww-login-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ww-login-visual {
+    min-height: 330px;
+    padding: 30px;
+  }
+
+  .ww-login-visual-content {
+    padding-top: 50px;
+    padding-bottom: 25px;
+  }
+
+  .ww-login-visual-content h2 {
+    font-size: 38px;
+  }
+
+  .ww-login-visual-content h2 br {
+    display: none;
+  }
+
+  .ww-login-visual-content p {
+    font-size: 14px;
+  }
+
+  .ww-login-panel {
+    padding: 45px 30px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+  .ww-login {
+    padding: 10px 12px 20px;
+  }
+
+  .ww-login-layout {
+    border-radius: 20px;
+  }
+
+  .ww-login-visual {
+    min-height: 300px;
+    padding: 24px;
+  }
+
+  .ww-login-visual-content {
+    padding-top: 35px;
+  }
+
+  .ww-login-visual-content h2 {
+    font-size: 32px;
+  }
+
+  .ww-login-visual-content > span {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .ww-login-visual-bottom span {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .ww-login-panel {
+    padding: 35px 22px;
+  }
+
+  .ww-login-form-wrapper h1 {
+    font-size: 36px;
+  }
+
+  .ww-login-brand {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 22px;
+  }
+
+  .ww-login-input {
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .ww-login-input input {
+    font-size: 16px;
+  }
+
+  .ww-login-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-login *,
+  .ww-login *::before,
+  .ww-login *::after {
+    transition: none;
+  }
+
+  .ww-login-spinner {
+    animation: none;
+  }
 }

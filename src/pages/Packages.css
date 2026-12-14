@@ -1,136 +1,772 @@
+/* ========================================
+   WANDERWAY PACKAGES PAGE
+======================================== */
 
-.packages-page {
-  background: #fffaf5;
+.ww-packages {
+  --forest: #244a3a;
+  --ivory: #faf7f0;
+  --terracotta: #b87553;
+  --sand: #f0ebdf;
+  --muted: #74796f;
+
+  background: var(--ivory);
+  color: var(--forest);
   min-height: 100vh;
-}
-
-.packages-banner {
-  text-align: center;
-  padding: 75px 20px;
-  color: white;
-  background:
-    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
-    url("https://images.unsplash.com/photo-1477587458883-47145ed94245?w=1500")
-    center/cover;
-}
-
-.packages-banner p {
-  color: #ffc078;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.packages-banner h1 {
-  font-size: clamp(30px, 5vw, 46px);
-  margin: 15px 0;
-}
-
-.packages-content {
-  padding: 55px 8%;
-}
-
-.packages-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
-  margin-top: 35px;
-}
-
-.package-card {
-  background: white;
-  border-radius: 18px;
+  font-family: Arial, sans-serif;
   overflow: hidden;
-  box-shadow: 0 5px 20px rgba(0,0,0,0.08);
-  transition: transform 0.3s;
 }
 
-.package-card:hover {
-  transform: translateY(-6px);
+.ww-packages * {
+  box-sizing: border-box;
 }
 
-.package-card > img {
-  width: 100%;
-  height: 230px;
-  object-fit: cover;
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.ww-package-hero {
+  position: relative;
+  min-height: 500px;
+  margin: 18px 24px 0;
+  border-radius: 28px;
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 35, 27, 0.85),
+      rgba(15, 35, 27, 0.35),
+      rgba(15, 35, 27, 0.1)
+    ),
+    url("https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1800&auto=format&fit=crop&q=85")
+    center/cover no-repeat;
+
+  display: flex;
+  align-items: center;
+  padding: 65px 7%;
 }
 
-.package-info {
-  padding: 22px;
+.ww-package-hero-content {
+  max-width: 700px;
+  color: var(--ivory);
 }
 
-.package-location {
-  color: #ef6b35;
-  font-weight: bold;
+.ww-package-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #efc6a7;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 22px;
 }
 
-.package-info h3 {
-  font-size: 23px;
-  margin: 12px 0;
+.ww-package-hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(42px, 5.5vw, 78px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ivory);
+  margin: 0 0 24px;
 }
 
-.package-description {
-  color: #777;
-  line-height: 1.5;
+.ww-package-hero h1 em {
+  color: #efc6a7;
+  font-weight: 400;
 }
 
-.package-duration {
+.ww-package-hero p {
+  max-width: 490px;
+  font-size: 17px;
+  line-height: 1.8;
+  color: #f0ede4;
+  margin: 0 0 30px;
+}
+
+.ww-package-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--ivory);
+  color: var(--forest);
+  padding: 15px 25px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.ww-package-explore:hover {
+  background: #efc6a7;
+  transform: translateY(-3px);
+}
+
+.ww-package-hero-caption {
+  position: absolute;
+  right: 35px;
+  bottom: 28px;
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 17px 0;
-  color: #555;
+  color: white;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
-.package-features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+/* ========================================
+   PACKAGE COLLECTION
+======================================== */
+
+.ww-package-content {
+  max-width: 1400px;
+  margin: auto;
+  padding: 80px 7%;
+  scroll-margin-top: 120px;
 }
 
-.package-features p {
+.ww-package-heading {
   display: flex;
-  align-items: center;
-  gap: 5px;
-  color: #287a45;
-  font-size: 13px;
-}
-
-.package-bottom {
-  display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  align-items: center;
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid #eee;
+  gap: 30px;
+  margin-bottom: 40px;
 }
 
-.package-bottom h3 {
-  color: #ef6b35;
-  margin: 5px 0;
+.ww-package-label {
+  display: block;
+  color: var(--terracotta);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-bottom: 15px;
 }
 
-.package-bottom small {
-  color: #777;
+.ww-package-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  color: var(--forest);
+  line-height: 1.2;
+  margin: 0 0 14px;
 }
 
-.package-bottom a {
+.ww-package-heading p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 0;
+}
+
+/* Package Count */
+
+.ww-package-count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  border-left: 1px solid #d8dcd2;
+  padding-left: 30px;
+  flex-shrink: 0;
+}
+
+.ww-package-count strong {
+  font-family: Georgia, serif;
+  font-size: 55px;
+  font-weight: 400;
+  color: var(--terracotta);
+}
+
+.ww-package-count span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ========================================
+   PACKAGE GRID
+======================================== */
+
+.ww-package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+}
+
+.ww-package-card {
+  display: flex;
+  flex-direction: column;
+  background: #fffdf8;
+  border: 1px solid #e5e1d6;
+  border-radius: 22px;
+  overflow: hidden;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.ww-package-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 35px rgba(36, 74, 58, 0.1);
+}
+
+/* ========================================
+   PACKAGE IMAGE
+======================================== */
+
+.ww-package-image {
+  position: relative;
+  height: 330px;
+  overflow: hidden;
+  background: #dce3d7;
+}
+
+.ww-package-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s;
+}
+
+.ww-package-card:hover .ww-package-image img {
+  transform: scale(1.06);
+}
+
+.ww-package-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(12, 29, 22, 0.85),
+    rgba(12, 29, 22, 0.12) 55%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+/* Package Category */
+
+.ww-package-category {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+  padding: 9px 16px;
+  background: var(--ivory);
+  color: var(--forest);
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Package Number */
+
+.ww-package-number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: white;
+  background: rgba(20, 35, 28, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+/* Image Caption */
+
+.ww-package-image-caption {
+  position: absolute;
+  bottom: 25px;
+  left: 28px;
+  right: 28px;
+  z-index: 2;
+  color: white;
+}
+
+.ww-package-image-caption span {
   display: flex;
   align-items: center;
   gap: 7px;
-  background: #ef6b35;
-  color: white;
-  text-decoration: none;
-  padding: 12px 17px;
-  border-radius: 25px;
-  font-weight: bold;
+  font-size: 13px;
+  color: #eee8dc;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
 }
 
-@media (max-width: 750px) {
-  .packages-grid {
+.ww-package-image-caption h3 {
+  font-family: Georgia, serif;
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.2;
+  font-weight: 400;
+  color: white;
+  margin: 0;
+}
+
+/* ========================================
+   PACKAGE INFORMATION
+======================================== */
+
+.ww-package-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28px;
+}
+
+.ww-package-duration {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  background: #eaf0e7;
+  color: var(--forest);
+  padding: 9px 14px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.ww-package-description {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 20px 0;
+  flex: 1;
+}
+
+/* Package Inclusions */
+
+.ww-package-inclusions {
+  padding: 20px 0;
+  border-top: 1px solid #e7e3d9;
+}
+
+.ww-package-inclusions h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--forest);
+  margin: 0 0 15px;
+}
+
+.ww-package-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.ww-package-features span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #5e6e61;
+  font-size: 13px;
+}
+
+.ww-package-features svg {
+  color: #64836b;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   PRICE AND BOOKING
+======================================== */
+
+.ww-package-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 22px;
+  border-top: 1px solid #e7e3d9;
+}
+
+.ww-package-price {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ww-package-price small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ww-package-price strong {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--forest);
+}
+
+.ww-package-price span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.ww-package-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 23px;
+  background: var(--forest);
+  color: white;
+  text-decoration: none;
+  border-radius: 35px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.ww-package-book:hover {
+  background: var(--terracotta);
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   TRAVEL BENEFITS
+======================================== */
+
+.ww-package-benefits {
+  background: var(--sand);
+  padding: 75px 7%;
+}
+
+.ww-benefits-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.ww-benefits-heading > span {
+  color: var(--terracotta);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ww-benefits-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  color: var(--forest);
+  margin: 20px 0 15px;
+}
+
+.ww-benefits-heading p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.ww-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1350px;
+  margin: auto;
+}
+
+.ww-benefit-item {
+  text-align: center;
+  padding: 30px 22px;
+  border: 1px solid #deded2;
+  border-radius: 18px;
+  background: var(--ivory);
+  transition: transform 0.3s;
+}
+
+.ww-benefit-item:hover {
+  transform: translateY(-5px);
+}
+
+.ww-benefit-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  background: #e6ece1;
+  color: var(--forest);
+  border-radius: 50%;
+  margin: 0 auto 22px;
+}
+
+.ww-benefit-item h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--forest);
+  margin: 0 0 14px;
+}
+
+.ww-benefit-item p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ========================================
+   BOTTOM CTA
+======================================== */
+
+.ww-package-cta {
+  background: var(--forest);
+  color: var(--ivory);
+  text-align: center;
+  margin: 30px 24px;
+  padding: 75px 25px;
+  border-radius: 28px;
+}
+
+.ww-package-cta > span {
+  color: #dfb394;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.ww-package-cta h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 4vw, 49px);
+  font-weight: 400;
+  color: var(--ivory);
+  margin: 22px 0 15px;
+}
+
+.ww-package-cta p {
+  color: #d8e0d6;
+  font-size: 15px;
+  line-height: 1.8;
+  margin: 0 0 30px;
+}
+
+.ww-package-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--ivory);
+  color: var(--forest);
+  padding: 15px 25px;
+  border-radius: 35px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.ww-package-cta a:hover {
+  background: #dfb394;
+  transform: translateY(-3px);
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+.ww-packages a:focus-visible {
+  outline: 3px solid var(--terracotta);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+  .ww-package-content {
+    padding: 60px 5%;
+  }
+
+  .ww-package-grid {
+    gap: 25px;
+  }
+
+  .ww-package-image {
+    height: 290px;
+  }
+
+  .ww-benefits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ww-package-info {
+    padding: 23px;
+  }
+
+  .ww-package-book {
+    padding: 13px 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 850px) {
+  .ww-package-heading {
+    align-items: flex-start;
+  }
+
+  .ww-package-grid {
     grid-template-columns: 1fr;
   }
 
-  .packages-content {
-    padding: 35px 5%;
+  .ww-package-image {
+    height: 350px;
+  }
+
+  .ww-package-info {
+    padding: 28px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+  .ww-package-hero {
+    min-height: 460px;
+    margin: 10px 12px 0;
+    padding: 45px 25px;
+    border-radius: 20px;
+  }
+
+  .ww-package-hero h1 {
+    font-size: 42px;
+  }
+
+  .ww-package-hero p {
+    font-size: 14px;
+  }
+
+  .ww-package-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .ww-package-hero-caption {
+    right: 20px;
+    bottom: 20px;
+    font-size: 9px;
+  }
+
+  .ww-package-content {
+    padding: 45px 5%;
+  }
+
+  .ww-package-heading {
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+
+  .ww-package-heading h2 {
+    font-size: 34px;
+  }
+
+  .ww-package-count {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding-left: 0;
+    border-left: none;
+  }
+
+  .ww-package-count strong {
+    font-size: 32px;
+  }
+
+  .ww-package-image {
+    height: 270px;
+  }
+
+  .ww-package-image-caption {
+    left: 20px;
+    bottom: 22px;
+  }
+
+  .ww-package-image-caption h3 {
+    font-size: 29px;
+  }
+
+  .ww-package-info {
+    padding: 20px;
+  }
+
+  .ww-package-description {
+    font-size: 14px;
+  }
+
+  .ww-package-price strong {
+    font-size: 26px;
+  }
+
+  .ww-package-book {
+    padding: 13px 15px;
+    font-size: 12px;
+  }
+
+  .ww-package-benefits {
+    padding: 50px 5%;
+  }
+
+  .ww-benefits-grid {
+    gap: 15px;
+  }
+
+  .ww-benefit-item {
+    padding: 25px 15px;
+  }
+
+  .ww-benefit-item h3 {
+    font-size: 19px;
+  }
+
+  .ww-benefit-item p {
+    font-size: 12px;
+  }
+
+  .ww-package-cta {
+    margin: 20px 12px;
+    padding: 50px 20px;
+    border-radius: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .ww-package-hero h1 {
+    font-size: 35px;
+  }
+
+  .ww-package-image {
+    height: 240px;
+  }
+
+  .ww-package-bottom {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ww-benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .ww-packages *,
+  .ww-packages *::before,
+  .ww-packages *::after {
+    transition: none;
   }
 }

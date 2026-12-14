@@ -1,7 +1,21 @@
-
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
+
+import {
+  Compass,
+  UserRound,
+  Mail,
+  LockKeyhole,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  AlertCircle,
+  CheckCircle,
+  LoaderCircle,
+  Mountain
+} from "lucide-react";
+
 import "./Register.css";
 
 function Register() {
@@ -16,7 +30,12 @@ function Register() {
   const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Handle input changes
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] =
+    useState(false);
+
+  // HANDLE INPUT CHANGES
+
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -29,34 +48,36 @@ function Register() {
     setSuccess("");
   };
 
-  // Submit registration form
+  // HANDLE REGISTRATION
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    // Validate full name
+    if (loading) return;
+
     if (!/^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/.test(form.fullName.trim())) {
       setError("Please enter a valid full name.");
       return;
     }
 
-    if (form.fullName.trim().length > 50) {
-      setError("Name cannot exceed 50 characters.");
+    if (
+      form.fullName.trim().length < 2 ||
+      form.fullName.trim().length > 50
+    ) {
+      setError("Name must be between 2 and 50 characters.");
       return;
     }
 
-    // Validate email
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) {
       setError("Please enter a valid email address.");
       return;
     }
 
-    // Validate password
     if (form.password.length < 8) {
       setError("Password must contain at least 8 characters.");
       return;
     }
 
-    // Confirm password
     if (form.password !== form.confirmPassword) {
       setError("Passwords do not match.");
       return;
@@ -76,7 +97,10 @@ function Register() {
         }
       );
 
-      setSuccess(response.data.message);
+      setSuccess(
+        response.data.message ||
+        "Your account has been created successfully."
+      );
 
       setForm({
         fullName: "",
@@ -85,6 +109,9 @@ function Register() {
         confirmPassword: ""
       });
 
+      setShowPassword(false);
+      setShowConfirmPassword(false);
+
     } catch (err) {
       console.error("Registration error:", err);
 
@@ -92,106 +119,383 @@ function Register() {
         err.response?.data?.message ||
         "Registration failed. Please try again."
       );
+
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <main className="auth-page">
+    <main className="ww-register">
 
-      <form
-        className="auth-form"
-        onSubmit={handleSubmit}
-        noValidate
-      >
+      <div className="ww-register-layout">
 
-        <h1>Create Account</h1>
+        {/* LEFT IMAGE PANEL */}
 
-        <p>
-          Join WanderWay and discover amazing destinations.
-        </p>
+        <section className="ww-register-visual">
 
-        {/* Full Name */}
-        <label htmlFor="fullName">Full Name</label>
+          <div className="ww-register-visual-top">
 
-        <input
-          type="text"
-          id="fullName"
-          name="fullName"
-          placeholder="Enter your full name"
-          value={form.fullName}
-          onChange={handleChange}
-          maxLength="50"
-          required
-        />
+            <Compass size={27} />
 
-        {/* Email */}
-        <label htmlFor="email">Email Address</label>
+            <span>WANDERWAY</span>
 
-        <input
-          type="email"
-          id="email"
-          name="email"
-          placeholder="Enter your email"
-          value={form.email}
-          onChange={handleChange}
-          maxLength="100"
-          required
-        />
+          </div>
 
-        {/* Password */}
-        <label htmlFor="password">Password</label>
+          <div className="ww-register-visual-content">
 
-        <input
-          type="password"
-          id="password"
-          name="password"
-          placeholder="Create a password"
-          value={form.password}
-          onChange={handleChange}
-          minLength="8"
-          required
-        />
+            <span>EVERY ADVENTURE HAS A BEGINNING</span>
 
-        {/* Confirm Password */}
-        <label htmlFor="confirmPassword">Confirm Password</label>
+            <h2>
+              New places.
+              <br />
+              New stories.
+              <br />
+              <em>A new journey.</em>
+            </h2>
 
-        <input
-          type="password"
-          id="confirmPassword"
-          name="confirmPassword"
-          placeholder="Confirm your password"
-          value={form.confirmPassword}
-          onChange={handleChange}
-          required
-        />
+            <p>
+              Join WanderWay and discover extraordinary
+              destinations, meaningful experiences and
+              unforgettable journeys across India.
+            </p>
 
-        {/* Error Message */}
-        {error && (
-          <p className="auth-error" role="alert">
-            {error}
-          </p>
-        )}
+          </div>
 
-        {/* Success Message */}
-        {success && (
-          <p className="auth-success" role="status">
-            {success}
-          </p>
-        )}
+          <div className="ww-register-visual-bottom">
 
-        {/* Submit Button */}
-        <button type="submit" disabled={loading}>
-          {loading ? "Creating Account..." : "Create Account"}
-        </button>
+            <Mountain size={22} />
 
-        <p className="auth-switch">
-          Already have an account?{" "}
-          <Link to="/login">Login</Link>
-        </p>
+            <span>EXPLORE INCREDIBLE INDIA</span>
 
-      </form>
+          </div>
+
+        </section>
+
+        {/* RIGHT REGISTRATION PANEL */}
+
+        <section className="ww-register-panel">
+
+          <div className="ww-register-wrapper">
+
+            <div className="ww-register-brand">
+
+              <Compass size={30} />
+
+            </div>
+
+            <span className="ww-register-eyebrow">
+              YOUR JOURNEY BEGINS HERE
+            </span>
+
+            <h1>Become a wanderer.</h1>
+
+            <p className="ww-register-description">
+              Create your WanderWay account and start
+              planning your next beautiful adventure.
+            </p>
+
+            <form
+              className="ww-register-form"
+              onSubmit={handleSubmit}
+              noValidate
+            >
+
+              {/* FULL NAME */}
+
+              <div className="ww-register-field">
+
+                <label htmlFor="register-name">
+                  Full Name
+                </label>
+
+                <div className="ww-register-input">
+
+                  <UserRound size={19} />
+
+                  <input
+                    type="text"
+                    id="register-name"
+                    name="fullName"
+                    placeholder="Enter your full name"
+                    value={form.fullName}
+                    onChange={handleChange}
+                    maxLength={50}
+                    autoComplete="name"
+                    required
+                  />
+
+                </div>
+
+              </div>
+
+              {/* EMAIL ADDRESS */}
+
+              <div className="ww-register-field">
+
+                <label htmlFor="register-email">
+                  Email Address
+                </label>
+
+                <div className="ww-register-input">
+
+                  <Mail size={19} />
+
+                  <input
+                    type="email"
+                    id="register-email"
+                    name="email"
+                    placeholder="Enter your email address"
+                    value={form.email}
+                    onChange={handleChange}
+                    maxLength={100}
+                    autoComplete="email"
+                    required
+                  />
+
+                </div>
+
+              </div>
+
+              {/* PASSWORD */}
+
+              <div className="ww-register-field">
+
+                <label htmlFor="register-password">
+                  Password
+                </label>
+
+                <div className="ww-register-input">
+
+                  <LockKeyhole size={19} />
+
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    id="register-password"
+                    name="password"
+                    placeholder="Create your password"
+                    value={form.password}
+                    onChange={handleChange}
+                    minLength={8}
+                    autoComplete="new-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="ww-register-password-toggle"
+                    onClick={() =>
+                      setShowPassword(!showPassword)
+                    }
+                    aria-label={
+                      showPassword
+                        ? "Hide password"
+                        : "Show password"
+                    }
+                  >
+
+                    {showPassword ? (
+                      <EyeOff size={19} />
+                    ) : (
+                      <Eye size={19} />
+                    )}
+
+                  </button>
+
+                </div>
+
+                <small className="ww-register-password-hint">
+                  Use at least 8 characters.
+                </small>
+
+              </div>
+
+              {/* CONFIRM PASSWORD */}
+
+              <div className="ww-register-field">
+
+                <label htmlFor="register-confirm-password">
+                  Confirm Password
+                </label>
+
+                <div className="ww-register-input">
+
+                  <LockKeyhole size={19} />
+
+                  <input
+                    type={
+                      showConfirmPassword
+                        ? "text"
+                        : "password"
+                    }
+                    id="register-confirm-password"
+                    name="confirmPassword"
+                    placeholder="Confirm your password"
+                    value={form.confirmPassword}
+                    onChange={handleChange}
+                    autoComplete="new-password"
+                    required
+                  />
+
+                  <button
+                    type="button"
+                    className="ww-register-password-toggle"
+                    onClick={() =>
+                      setShowConfirmPassword(
+                        !showConfirmPassword
+                      )
+                    }
+                    aria-label={
+                      showConfirmPassword
+                        ? "Hide confirmed password"
+                        : "Show confirmed password"
+                    }
+                  >
+
+                    {showConfirmPassword ? (
+                      <EyeOff size={19} />
+                    ) : (
+                      <Eye size={19} />
+                    )}
+
+                  </button>
+
+                </div>
+
+                {form.confirmPassword && (
+
+                  <small
+                    className={`ww-password-match ${
+                      form.password === form.confirmPassword
+                        ? "matched"
+                        : "unmatched"
+                    }`}
+                  >
+
+                    {form.password === form.confirmPassword ? (
+                      <>
+                        <CheckCircle size={14} />
+                        Passwords match
+                      </>
+                    ) : (
+                      <>
+                        <AlertCircle size={14} />
+                        Passwords do not match
+                      </>
+                    )}
+
+                  </small>
+
+                )}
+
+              </div>
+
+              {/* ERROR MESSAGE */}
+
+              {error && (
+
+                <div
+                  className="ww-register-message error"
+                  role="alert"
+                >
+
+                  <AlertCircle size={21} />
+
+                  <span>{error}</span>
+
+                </div>
+
+              )}
+
+              {/* SUCCESS MESSAGE */}
+
+              {success && (
+
+                <div
+                  className="ww-register-message success"
+                  role="status"
+                >
+
+                  <CheckCircle size={23} />
+
+                  <div>
+
+                    <p>{success}</p>
+
+                    <Link to="/login">
+                      Sign in to your account
+                      <ArrowRight size={16} />
+                    </Link>
+
+                  </div>
+
+                </div>
+
+              )}
+
+              {/* SUBMIT BUTTON */}
+
+              <button
+                className="ww-register-submit"
+                type="submit"
+                disabled={loading}
+              >
+
+                {loading ? (
+
+                  <>
+                    <LoaderCircle
+                      size={20}
+                      className="ww-register-spinner"
+                    />
+
+                    Creating Your Account...
+                  </>
+
+                ) : (
+
+                  <>
+                    Create Your Account
+                    <ArrowRight size={20} />
+                  </>
+
+                )}
+
+              </button>
+
+            </form>
+
+            {/* LOGIN LINK */}
+
+            <div className="ww-register-divider">
+
+              <span>ALREADY A WANDERER?</span>
+
+            </div>
+
+            <p className="ww-register-switch">
+
+              Your next adventure is waiting.
+
+              <Link to="/login">
+                Sign In to Your Account
+                <ArrowRight size={17} />
+              </Link>
+
+            </p>
+
+            <Link
+              to="/destinations"
+              className="ww-register-explore"
+            >
+              Continue exploring destinations
+            </Link>
+
+          </div>
+
+        </section>
+
+      </div>
 
     </main>
   );

@@ -1,6 +1,14 @@
 
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
+import {
+  Mountain,
+  Plane,
+  UserRound,
+  Menu,
+  X,
+  ChevronDown
+} from "lucide-react";
 import "./Navbar.css";
 
 function Navbar() {
@@ -12,9 +20,7 @@ function Navbar() {
   const savedUser = localStorage.getItem("wanderway-user");
   const user = savedUser ? JSON.parse(savedUser) : null;
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
+  const closeMenu = () => setMenuOpen(false);
 
   const handleLogout = () => {
     localStorage.removeItem("wanderway-token");
@@ -24,72 +30,92 @@ function Navbar() {
   };
 
   return (
-    <nav className="navbar">
+    <header className="wander-navbar">
 
-      <Link to="/" className="logo" onClick={closeMenu}>
-        <span className="logo-icon">◉</span>
-        WanderWay
+      {/* BRAND LOGO */}
+      <Link to="/" className="wander-brand" onClick={closeMenu}>
+        <span className="brand-symbol">
+          <Mountain size={29} strokeWidth={2.2} />
+          <Plane className="brand-plane" size={15} />
+        </span>
+
+        <span className="brand-name">
+          Wander<span>Way</span>
+          <small>TRAVEL • EXPLORE • DISCOVER</small>
+        </span>
       </Link>
 
+      {/* MOBILE MENU */}
       <button
-        className="menu-toggle"
+        className="wander-menu-toggle"
         onClick={() => setMenuOpen(!menuOpen)}
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
         aria-expanded={menuOpen}
       >
-        {menuOpen ? "✕" : "☰"}
+        {menuOpen ? <X size={25} /> : <Menu size={25} />}
       </button>
 
-      <div className={`nav-links ${menuOpen ? "nav-open" : ""}`}>
-        <NavLink to="/" onClick={closeMenu}>Home</NavLink>
-        <NavLink to="/destinations" onClick={closeMenu}>Destinations</NavLink>
-        <NavLink to="/packages" onClick={closeMenu}>Packages</NavLink>
-        <NavLink to="/about" onClick={closeMenu}>About</NavLink>
-        <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
+      {/* NAVIGATION */}
+      <div className={`wander-nav-content ${menuOpen ? "wander-nav-open" : ""}`}>
 
-        {isLoggedIn && (
-          <>
-            <NavLink to="/my-bookings" onClick={closeMenu}>
-              My Bookings
-            </NavLink>
+        <nav className="wander-nav-links">
+          <NavLink to="/" end onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/destinations" onClick={closeMenu}>Destinations</NavLink>
+          <NavLink to="/packages" onClick={closeMenu}>Packages</NavLink>
+          <NavLink to="/about" onClick={closeMenu}>About</NavLink>
+          <NavLink to="/contact" onClick={closeMenu}>Contact</NavLink>
 
-            <NavLink to="/wishlist" onClick={closeMenu}>
-              My Wishlist
-            </NavLink>
-          </>
-        )}
+          {isLoggedIn && (
+            <>
+              <NavLink to="/my-bookings" onClick={closeMenu}>
+                My Bookings
+              </NavLink>
 
-        <Link
-          to="/booking"
-          className="mobile-booking-link"
-          onClick={closeMenu}
-        >
-          Book a Trip
-        </Link>
+              <NavLink to="/wishlist" onClick={closeMenu}>
+                My Wishlist
+              </NavLink>
+            </>
+          )}
+        </nav>
 
-        {!isLoggedIn ? (
-          <>
-            <NavLink to="/login" onClick={closeMenu}>Login</NavLink>
-            <NavLink to="/register" onClick={closeMenu}>Register</NavLink>
-          </>
-        ) : (
-          <>
-            <span className="welcome-user">
-              Hi, {user?.fullName || "User"}
-            </span>
+        <div className="wander-account">
 
-            <button className="logout-button" onClick={handleLogout}>
-              Logout
-            </button>
-          </>
-        )}
+          {isLoggedIn ? (
+            <>
+              <div className="wander-user">
+                <span className="user-icon">
+                  <UserRound size={19} />
+                </span>
+
+                <span>Hi, {user?.fullName || "Traveller"}</span>
+                <ChevronDown size={15} />
+              </div>
+
+              <button
+                className="wander-logout"
+                onClick={handleLogout}
+              >
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link to="/login" onClick={closeMenu}>Login</Link>
+              <Link to="/register" onClick={closeMenu}>Register</Link>
+            </>
+          )}
+
+          <Link
+            to="/booking"
+            className="wander-book-button"
+            onClick={closeMenu}
+          >
+            <Plane size={18} />
+            Book a Trip
+          </Link>
+        </div>
       </div>
-
-      <Link to="/booking" className="nav-button">
-        Book a Trip
-      </Link>
-
-    </nav>
+    </header>
   );
 }
 
